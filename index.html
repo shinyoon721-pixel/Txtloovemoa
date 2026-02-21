@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mixed Media Video Editor</title>
+<style>
+  body {
+    background:#111;
+    color:white;
+    font-family:Arial, sans-serif;
+    text-align:center;
+  }
+
+  #canvas {
+    border:2px solid white;
+    margin-top:10px;
+    background:black;
+  }
+
+  button {
+    margin:5px;
+    padding:10px 15px;
+    background:#ff4da6;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:8px;
+  }
+
+  button:hover {
+    background:#ff2e8a;
+  }
+</style>
+</head>
+<body>
+
+<h1>🎬 Mixed Media Editor</h1>
+
+<input type="file" id="videoUpload" accept="video/*">
+<br>
+
+<video id="video" controls style="display:none"></video>
+<canvas id="canvas" width="480" height="270"></canvas>
+
+<br>
+
+<button onclick="toggleGrain()">✨ Grain</button>
+<button onclick="toggleTape()">📼 Tape</button>
+<button onclick="toggleScribble()">✏️ Scribble</button>
+
+<script>
+const video = document.getElementById("video");
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let grainOn = false;
+let tapeOn = false;
+let scribbleOn = false;
+
+// upload video
+document.getElementById("videoUpload").addEventListener("change", e => {
+  const file = e.target.files[0];
+  video.src = URL.createObjectURL(file);
+  video.play();
+  draw();
+});
+
+// draw loop
+function draw() {
+  ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+  if (grainOn) drawGrain();
+  if (tapeOn) drawTape();
+  if (scribbleOn) drawScribble();
+
+  requestAnimationFrame(draw);
+}
+
+// ✨ grain effect
+function drawGrain() {
+  for (let i = 0; i < 500; i++) {
+    ctx.fillStyle = "rgba(255,255,255,0.05)";
+    ctx.fillRect(
+      Math.random()*canvas.width,
+      Math.random()*canvas.height,
+      1,1
+    );
+  }
+}
+
+// 📼 tape overlay
+function drawTape() {
+  ctx.fillStyle = "rgba(255,255,255,0.15)";
+  ctx.fillRect(20, 20, 120, 30);
+}
+
+// ✏️ scribble overlay
+function drawScribble() {
+  ctx.strokeStyle = "yellow";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(100, 50);
+  ctx.lineTo(200, 80);
+  ctx.lineTo(250, 40);
+  ctx.stroke();
+}
+
+// toggle buttons
+function toggleGrain() { grainOn = !grainOn; }
+function toggleTape() { tapeOn = !tapeOn; }
+function toggleScribble() { scribbleOn = !scribbleOn; }
+</script>
+
+</body>
+</html>
